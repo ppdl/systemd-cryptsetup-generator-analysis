@@ -1,0 +1,27 @@
+diff --git a/configure.ac b/configure.ac
+index 6b1e83c..2a535e3 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -635,7 +635,7 @@ dnl pwquality is used only by tools
+ PKGMODULES="uuid devmapper json-c"
+ case $with_crypto_backend in
+ 	gcrypt)  PKGMODULES+=" libgcrypt" ;;
+-	openssl) PKGMODULES+=" openssl" ;;
++	openssl) PKGMODULES+=" openssl3" ;;
+ 	nss)     PKGMODULES+=" nss" ;;
+ 	nettle)  PKGMODULES+=" nettle" ;;
+ esac
+diff --git a/packaging/cryptsetup.spec b/packaging/cryptsetup.spec
+index 6668c67..0865fcf 100644
+--- a/packaging/cryptsetup.spec
++++ b/packaging/cryptsetup.spec
+@@ -71,7 +71,8 @@ chmod +x ./autogen.sh
+            --disable-cryptsetup-reencrypt \
+            --disable-integritysetup \
+            --disable-asciidoc \
+-           --disable-ssh-token
++           --disable-ssh-token \
++           --with-tmpfilesdir=%{_prefix}/lib/tmpfiles.d
+ 
+ make %{?jobs:-j%jobs} V=1
+ 

@@ -1,0 +1,34 @@
+diff --git a/packaging/systemd.spec b/packaging/systemd.spec
+index 34aa5ddf24..e7e810be19 100644
+--- a/packaging/systemd.spec
++++ b/packaging/systemd.spec
+@@ -102,6 +102,12 @@ BuildRequires:  pkgconfig(libkmod)
+ BuildRequires:  pkgconfig(mount)
+ BuildRequires:  pkgconfig(libdbuspolicy1)
+ BuildRequires:  pkgconfig(dlog-redirect-stdout)
++BuildRequires:  pkgconfig(libcryptsetup)
++BuildRequires: device-mapper-devel
++BuildRequires: libuuid-devel
++BuildRequires: pkgconfig(json-c)
++BuildRequires: pkgconfig(openssl3)
++BuildRequires: pkgconfig(blkid)
+ BuildRequires:  meson
+ BuildRequires:  acl
+ BuildRequires:  python
+@@ -286,6 +292,7 @@ popd
+ %endif
+ 	-Dinstall-tests=true \
+ 	-Ddefault-hierarchy=legacy \
++	-Dlibcryptsetup=true \
+ 	-Db_pie=true
+ %meson_build
+ 
+@@ -681,6 +688,8 @@ fi
+ %exclude %{_prefix}/lib/systemd/system-generators/systemd-getty-generator
+ %endif
+ %{_prefix}/lib/systemd/system-generators/systemd-system-update-generator
++%{_prefix}/lib/systemd/system-generators/systemd-cryptsetup-generator
++%{_prefix}/lib/systemd/system-generators/systemd-veritysetup-generator
+ %{_prefix}/lib/tmpfiles.d/home.conf
+ %{_prefix}/lib/tmpfiles.d/journal-nocow.conf
+ %{_prefix}/lib/tmpfiles.d/legacy.conf
