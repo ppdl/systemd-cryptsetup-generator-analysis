@@ -1,0 +1,25 @@
+diff --git a/libdm/libdevmapper.pc.in b/libdm/libdevmapper.pc.in
+index aa09803..1df46cb 100644
+--- a/libdm/libdevmapper.pc.in
++++ b/libdm/libdevmapper.pc.in
+@@ -8,5 +8,5 @@ Description: device-mapper library
+ Version: @DM_LIB_PATCHLEVEL@
+ Cflags: -I${includedir} 
+ Libs: -L${libdir} -ldevmapper
+-Requires.private: @SELINUX_PC@ @UDEV_PC@
+-Libs.private: -lm @RT_LIBS@ @PTHREAD_LIBS@
++Requires.private: @SELINUX_PC@
++Libs.private: -lm @RT_LIBS@ @PTHREAD_LIBS@ @UDEV_STATIC_LIBS@
+diff --git a/packaging/device-mapper.spec b/packaging/device-mapper.spec
+index 3afadf1..859774e 100644
+--- a/packaging/device-mapper.spec
++++ b/packaging/device-mapper.spec
+@@ -53,7 +53,7 @@ cp %{SOURCE1001} .
+            --enable-pkgconfig \
+            --enable-udev_rules \
+            --with-udevdir=%{udev_dir} \
+-           --enable-udev_sync
++           --disable-udev_sync
+ 
+ %define _exec_prefix /
+ make CFLAGS+=" -fPIC " LDFLAGS+=" -pie " V=1 \
